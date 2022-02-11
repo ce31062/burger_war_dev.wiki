@@ -1,11 +1,11 @@
-# 随時更新
-burger_war_dev (AIグループ)
+# 随時更新<br>
+burger_war_dev (AIグループ)<br>
 
-*1. "dqn_operation.py" (誤りを含んでいる可能性あり)
-* parametersについて ※下記の設定はdefault
-    ONLINE = True
-    　オンライン学習 (行動する毎に逐次的に学習)
-    POLICY = "epsilon"
+*1. "dqn_operation.py" (誤りを含んでいる可能性あり)<br>
+* parametersについて ※下記の設定はdefault<br>
+    ONLINE = True<br>
+    　オンライン学習 (行動する毎に逐次的に学習)<br>
+    POLICY = "epsilon"<br>
 　　ε-greedy方策 (学習始めはできるだけランダムに行動、学習が進むと最適行動のみ選択させる)
     DEBUG = True
 　　複数機能の切り替えに使用されている。確認中。
