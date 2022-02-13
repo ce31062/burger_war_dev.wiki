@@ -73,14 +73,50 @@ ROSの設計上、`ros node`に学習処理を実装していると`restart`時�
 
 |  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |  備考  |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-|  Agent  |  -  |  -  |  -  |  -  |  -  |  -  |
-|  AgentServer  |  -  |  -  |  -  |  -  |  -  |  -  |
-|  AgentClient  |  -  |  -  |  -  |  -  |  -  |  -  |
-|  PickledConnection  |  -  |  -  |  -  |  -  |  -  |  -  |
-|  MultiProcessJobExecutor  |  -  |  -  |  -  |  -  |  -  |  -  |
-|  QueueCommunicator  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  Agent  |  -  |  -  |  Agentの一般クラス。これがbrainのI/Fとなる。学習時はAgentServerから、推論時はdqn_self_playから呼ばれる。  |  -  |  agent.py  |  -  |
+|    |  init  |  -  |  初期化時に呼ばれる  |  -  |  agent.py  |  -  |
+|    |  update_policy_network  |  -  |  policyネットワークの更新  |  self.brain.replay()  |  agent.py  |  -  |
+|    |  update_target_network  |  -  |  targetネットワークの更新(policynetと同期する?)  |  brain.update_target_network()  |  agent.py  |  -  |
+|    |  get_action  |  -  |  今のstateから行動を取得する  |  -  |  agent.py  |  -  |
+|    |  memorize  |  -  |  得た経験(state)をmemoryにpushする  |  -  |  agent.py  |  -  |
+|    |  save_model  |  -  |  学習モデルをファイル出力  |  -  |  agent.py  |  -  |
+|    |  load_model  |  -  |  学習モデルをファイル入力  |  -  |  agent.py  |  -  |
+|    |  save_memory  |  -  |  memoryをファイル出力  |  -  |  agent.py  |  -  |
+|    |  get_memory  |  -  |  memoryをファイル入力  |  -  |  agent.py  |  -  |
+|    |  detach  |  -  |  クラスを破棄する処理  |  -  |  agent.py  |  -  |
+|  AgentServer  |  -  |  -  |  Agentをサーバ上で扱うためのクラス。QueueCommunicatorを継承している。  |  -  |  agent_conn.py  |  -  |
+|    |  init  |  -  |  -  |  -  |  -  |  -  |
+|    |  wait  |  -  |  socket通信(port=5010)を受けとる  |  -  |  -  |  -  |
+|    |  run  |  -  |  socket通信(port=5010)により受け取った要求を実行する  |  -  |  -  |  -  |
+|  AgentClient  |  -  |  -  |  AgentServerのクライアント側のクラス。QueueCommunicatorを継承している。  |  -  |  agent_conn.py  |  -  |
+|    |  init  |  -  |  -  |  -  |  -  |  -  |
+|    |  update_policy_network  |  -  |  -  |  -  |  -  |  -  |
+|    |  update_target_network  |  -  |  -  |  -  |  -  |  -  |
+|    |  get_action  |  -  |  -  |  -  |  -  |  -  |
+|    |  memorize  |  -  |  -  |  -  |  -  |  -  |
+|    |  save_model  |  -  |  -  |  -  |  -  |  -  |
+|    |  load_model  |  -  |  -  |  -  |  -  |  -  |
+|    |  save_memory  |  -  |  -  |  -  |  -  |  -  |
+|    |  load_memory  |  -  |  -  |  -  |  -  |  -  |
+|    |  detach  |  -  |  クラスを破棄する処理  |  -  |  -  |  -  |
+|  PickledConnection  |  -  |  -  |  sockect通信するためのクラス  |  -  |  connection.py  |  -  |
+|  MultiProcessJobExecutor  |  -  |  -  |  マルチスレッドでJOB実行するためのクラス（未使用？）  |  -  |  connection.py  |  -  |
+|  QueueCommunicator  |  -  |  -  |  Server/Client通信用の基本となるクラス(基底クラスと呼ぶ)。通信はQueueをPipe的に使用する  |  -  |  connection.py  |  -  |
+|    |  init  |  -  |  初期化、_send/_recvスレッドを起動する。  |  -  |  connection.py  |  -  |
+|    |  shutdown  |  -  |  スレッドを停止する  |  -  |  connection.py  |  -  |
+|    |  recv  |  -  |  データを取得する（input_queueからgetする）  |  -  |  connection.py  |  -  |
+|    |  send  |  -  |  データを送信する(output_queueにputする)  |  -  |  connection.py  |  -  |
+|    |  add  |  -  |  データをconnsにpushする(_recv用と思われる)  |  -  |  connection.py  |  -  |
+|    |  disconnect  |  -  |  disconnectする  |  -  |  connection.py  |  -  |
+|    |  _send_thread  |  -  |  送信用の関数、output_queueの送信データをsendする。  |  -  |  connection.py  |  -  |
+|    |  _recv_thread  |  -  |  受信用の関数、input_queueへ受信データをputする。  |  -  |  connection.py  |  -  |
 
 ## 参考
+資料  
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
 [OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)
-[DQNからRainbowまで 〜深層強化学習の最新動向〜](https://www.slideshare.net/juneokumura/dqnrainbow)
+[DQNからRainbowまで 〜深層強化学習の最新動向〜](https://www.slideshare.net/juneokumura/dqnrainbow)  
+動画  
+[【nnablaRLアルゴリズム解説】Deep Q-Network (DQN)](https://www.youtube.com/watch?v=Rr2sI1JsAh4)  
+[テトリスをAIに学習させてみた](https://www.youtube.com/watch?v=D7rjGRoiCeM)  
+[【1-3: 強化学習の概要】みんなの強化学習講座](https://www.youtube.com/watch?v=aKHXXgAo_rA)  
