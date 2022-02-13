@@ -55,9 +55,9 @@ burger_war_dev (AIグループ)<br>
 |    |    |  UPDATE_Q_FREQ  |  update_target_network()の頻度,episode/UPDATE_Q_FREQに1回更新する  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
 |    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py<br>replaymemory.py  |  未使用  |
 |    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py<br>permemory.py  |  使用  |
-|    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  -  |
-|    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  -  |
-|    |    |  double dqn part  |  xxx  |  xxx  |  -  |
+|    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
+|    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
+|    |    |  double dqn part  |  xxx  |  xxx  |  brain.py	  |
 |    |    |  optimizer  |  Adam(Adaptive moment estimation)、最も安定すると言われている  |  self.optimizer = optim.Adam()  |  brain.py  |  -  |
 |    |    |  行動選択  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |  -  |
 |    |    |  報酬  |  得点に応じた報酬を与える  |  def get_reward(self, past, current):  |  dqn_operation.py  |  -  |
