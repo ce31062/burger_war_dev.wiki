@@ -38,8 +38,14 @@ burger_war_dev (AIグループ)<br>
 |  設計  |  ネットワーク  |  -  |  deep_q_network  |  xxx  |  xxx  |
 |    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  |  xxx  |  xxx  |
 |    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  xxx  |  xxx  |
-|    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "burger_war_dev/scripts/models/20210311_0019.pth" <br> LOAD_PATH = "burger_war_dev/scripts/models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |
-|    |    |  -  |  xxx  |  xxx  |  xxx  |
+|    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |
+|    |    |  -  |  xxx  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  BATCH_SIZE = 16  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  GAMMA = 0.99  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  PRIOTIZED = True  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  LR = 0.0005  |  dqn_operation.py  |
+|    |    |  -  |  xxx  |  EPOCHS = 20  |  dqn_operation.py  |
 |    |  行動選択  |  -  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |
 |    |  報酬　  |  -  |  得点に応じて報酬を与える  |  xxx  |  xxx  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |
