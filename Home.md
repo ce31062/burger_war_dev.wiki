@@ -73,7 +73,11 @@ ROSの設計上、`ros node`に学習処理を実装していると`restart`時�
 
 |  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |  備考  |
 | ---- | ---- | ---- | ---- | ---- | ---- | ---- |
-|  -  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  AgentServer  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  AgentClient  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  PickledConnection  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  MultiProcessJobExecutor  |  -  |  -  |  -  |  -  |  -  |  -  |
+|  QueueCommunicator  |  -  |  -  |  -  |  -  |  -  |  -  |
 
 ## 参考
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
