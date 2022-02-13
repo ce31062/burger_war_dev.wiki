@@ -39,7 +39,7 @@ burger_war_dev (AIグループ)<br>
 |    |    |  Core(LIDAR)  |  (1, 1, 360)-->64  |  self.block_lidar = nn.Sequential  |  maskNet.py  |  -  |
 |    |    |  Core(image)  |  (1, 3, 95, 160)-->64  |  self.block_image = nn.Sequential  |  maskNet.py  |  -  |
 |    |    |  Core(merge)  |  Merge intermediate results(pose2+LIDAR64+image64=130)  |  w = torch.cat([pose, x, y], dim=1)    # (N, 130)  |  maskNet.py  |  -  |
-|    |    |  Middle  |  130-->64  |  -  |  maskNet.py  |  -  |
+|    |    |  Middle  |  130-->(192)-->64  |  -  |  maskNet.py  |  -  |
 |    |    |  Head  |  64-->5  |  -  |  maskNet.py  |  使用  |
 |    |    |  Head(duel)  |  64-->5  |  -  |  maskNet.py  |  未使用  |
 |    |  入力  |  -  |  LIDAR,画像,得点  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |  -  |
@@ -50,15 +50,16 @@ burger_war_dev (AIグループ)<br>
 |    |    |  MEM_CAPACITY  |  Replay Memoryの値(個)  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |  -  |
 |    |    |  GAMMA  |  割引率。将来の価値をどれだけ割り引いて考えるか  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
 |    |    |  PRIOTIZED  |  PRIOTIZED Queueを使うかどうか  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
-|    |    |  Learning Rate  |  学習率。更新量をどれだけ現在のQ値に影響させるか。optimizeの際に使用するL |  LR = 0.0005  |  dqn_operation.py  |  -  |
+|    |    |  Learning Rate  |  学習率。更新量をどれだけ現在のQ値に影響させるか。optimizeの際に使用する　 |  LR = 0.0005  |  dqn_operation.py  |  -  |
 |    |    |  EPOCHS  |  1episodeの単位,1episode=N EPOCHS  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
 |    |    |  UPDATE_Q_FREQ  |  update_target_network()の頻度,episode/UPDATE_Q_FREQに1回更新する  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
 |    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py<br>replaymemory.py  |  未使用  |
 |    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py<br>permemory.py  |  使用  |
-|    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
-|    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
+|    |    |  policy_net  |  Behavior Policy: 探索を⾏う⽅策  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
+|    |    |  target_net  |  Target Policy: 求めたい最適⽅策  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
 |    |    |  double dqn part  |  xxx  |  xxx  |  brain.py	  |
-|    |    |  optimizer  |  Adam(Adaptive moment estimation)、最も安定すると言われている  |  self.optimizer = optim.Adam()  |  brain.py  |  -  |
+|    |    |  損失関数  |  「正解値」、「予測値」とのズレの大きさを計算する関数。F.smooth_l1_loss/Huber損失  |  loss = F.smooth_l1_loss()  |  brain.py  |  -  |
+|    |    |  optimizer  |  パラメータ更新方式。Adam(Adaptive moment estimation)が最も安定すると言われている  |  self.optimizer = optim.Adam()  |  brain.py  |  -  |
 |    |    |  行動選択  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |  -  |
 |    |    |  報酬  |  得点に応じた報酬を与える  |  def get_reward(self, past, current):  |  dqn_operation.py  |  -  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
@@ -66,3 +67,4 @@ burger_war_dev (AIグループ)<br>
 ## 参考
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
 [OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)
+[DQNからRainbowまで 〜深層強化学習の最新動向〜](https://www.slideshare.net/juneokumura/dqnrainbow)
