@@ -42,22 +42,27 @@ burger_war_dev (AIグループ)<br>
 |    |    |  Middle  |  130-->64  |  -  |  maskNet.py  |  -  |
 |    |    |  Head  |  64-->5  |  -  |  maskNet.py  |  -  |
 |    |    |  Head(duel)  |  64-->5  |  -  |  maskNet.py  |  -  |
-|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |  -  |
+|    |  入力  |  -  |  LIDAR,画像,得点  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |  -  |
+|    |    |  -  |  得点Mask(18次元)  |  self.mask = torch.FloatTensor(msk).view(1, 18)  |  dqn_operation.py  |  -  |
 |    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  VEL = 0.2, OMEGA = 30 * 3.14/180<br>ACTION_LIST = [[VEL, 0],[-VEL, 0],[0, 0],[0, OMEGA],[0, -OMEGA],]  |  dqn_operation.py  |  -  |
 |    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |  -  |
-|    |    |  -  |  xxx  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
-|    |    |  -  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |  -  |
-|    |    |  -  |  xxx  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |  -  |
-|    |    |  -  |  xxx  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
-|    |    |  -  |  xxx  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
-|    |    |  Learning Rateの略,optimizeの際に使用する  |  xxx  |  LR = 0.0005  |  dqn_operation.py  |  -  |
-|    |    |  -  |  xxx  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
-|    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py/replaymemory.py  |  使っていない  |
-|    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py/permemory.py  |  使っている  |
+|    |    |  BATCH_SIZE  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |  -  |
+|    |    |  MEM_CAPACITY  |  Replay Memoryの値(個)  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |  -  |
+|    |    |  GAMMA  |  割引率,将来の価値をどれだけ割り引いて考えるか  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
+|    |    |  PRIOTIZED  |  PRIOTIZED Queueを使うかどうか  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
+|    |    |  Learning Rate  |  学習率、更新量をどれだけ現在のQ値に影響させるか。optimizeの際に使用するL |  LR = 0.0005  |  dqn_operation.py  |  -  |
+|    |    |  EPOCHS  |  1episodeの単位,1episode=N EPOCHS  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
+|    |    |  UPDATE_Q_FREQ  |  update_target_network()の頻度,episode/UPDATE_Q_FREQに1回更新する  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
+|    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py<br>replaymemory.py  |  使っていない  |
+|    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py<br>permemory.py  |  使っている  |
 |    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  -  |
 |    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  -  |
 |    |    |  double dqn part  |  xxx  |  xxx  |  -  |
-|    |    |  optimizer  |  ADAM, self.optimizer = optim.Adam()  |  brain.py  |  -  |
+|    |    |  optimizer  |  Adam(Adaptive moment estimation)、最も安定すると言われている  |  self.optimizer = optim.Adam()  |  brain.py  |  -  |
 |    |    |  行動選択  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |  -  |
-|    |    |  報酬  |  得点に応じて報酬を与える  |  xxx  |  xxx  |  -  |
+|    |    |  報酬  |  得点に応じた報酬を与える  |  def get_reward(self, past, current):  |  dqn_operation.py  |  -  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
+
+## 参考
+[OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
+[OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)
