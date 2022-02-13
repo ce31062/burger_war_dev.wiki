@@ -90,19 +90,22 @@ ROSの設計上、`ros node`に学習処理を実装していると`restart`時�
 |    |  run  |  -  |  socket通信(port=5010)により受け取った要求を実行する  |  -  |  -  |  -  |
 |  AgentClient  |  -  |  -  |  AgentServerのクライアント側のクラス。QueueCommunicatorを継承している。  |  -  |  agent_conn.py  |  -  |
 |    |  init  |  -  |  -  |  -  |  -  |  -  |
-|    |  update_policy_network  |  -  |  -  |  -  |  -  |  -  |
-|    |  update_target_network  |  -  |  -  |  -  |  -  |  -  |
-|    |  get_action  |  -  |  -  |  -  |  -  |  -  |
-|    |  memorize  |  -  |  -  |  -  |  -  |  -  |
-|    |  save_model  |  -  |  -  |  -  |  -  |  -  |
-|    |  load_model  |  -  |  -  |  -  |  -  |  -  |
-|    |  save_memory  |  -  |  -  |  -  |  -  |  -  |
-|    |  load_memory  |  -  |  -  |  -  |  -  |  -  |
+|    |  update_policy_network  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  update_target_network  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  get_action  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  memorize  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  save_model  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  load_model  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  save_memory  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
+|    |  load_memory  |  -  |  AgentServerへ要求をsendする  |  -  |  -  |  -  |
 |    |  detach  |  -  |  クラスを破棄する処理  |  -  |  -  |  -  |
-|  PickledConnection  |  -  |  -  |  sockect通信するためのクラス  |  -  |  connection.py  |  -  |
-|  MultiProcessJobExecutor  |  -  |  -  |  マルチスレッドでJOB実行するためのクラス（未使用？）  |  -  |  connection.py  |  -  |
+|  PickledConnection  |  -  |  -  |  sockect通信するためのクラス。Server/Client間の要求を通信する際に使用  |  -  |  connection.py  |  -  |
+|    |  send  |  -  |  socketへ送信データを送る  |  -  |  -  |  -  |
+|    |  recv  |  -  |  socketから受信データを取得する  |  -  |  -  |  -  |
+|    |  close  |  -  |  socketを閉じる  |  -  |  -  |  -  |
+|  MultiProcessJobExecutor  |  -  |  -  |  マルチスレッドでJOB実行するためのクラス（未使用かも）  |  -  |  connection.py  |  -  |
 |  QueueCommunicator  |  -  |  -  |  Server/Client通信用の基本となるクラス(基底クラスと呼ぶ)。通信はQueueをPipe的に使用する  |  -  |  connection.py  |  -  |
-|    |  init  |  -  |  初期化、_send/_recvスレッドを起動する。  |  -  |  connection.py  |  -  |
+|    |  init  |  -  |  初期化、_send/_recvスレッドを起動する。<br>スレッドを起動する理由はおそらく処理遅延をなくすため。メイン処理はqueueに入れた後処理を即返す。queue間の通信は別スレッドでゆっくりとする。  |  -  |  connection.py  |  -  |
 |    |  shutdown  |  -  |  スレッドを停止する  |  -  |  connection.py  |  -  |
 |    |  recv  |  -  |  データを取得する（input_queueからgetする）  |  -  |  connection.py  |  -  |
 |    |  send  |  -  |  データを送信する(output_queueにputする)  |  -  |  connection.py  |  -  |
@@ -114,7 +117,7 @@ ROSの設計上、`ros node`に学習処理を実装していると`restart`時�
 ## 参考
 資料  
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
-[OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)
+[OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)  
 [DQNからRainbowまで 〜深層強化学習の最新動向〜](https://www.slideshare.net/juneokumura/dqnrainbow)  
 動画  
 [【nnablaRLアルゴリズム解説】Deep Q-Network (DQN)](https://www.youtube.com/watch?v=Rr2sI1JsAh4)  
