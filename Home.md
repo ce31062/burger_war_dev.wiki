@@ -36,7 +36,7 @@ burger_war_dev (AIグループ)<br>
 | ---- | ---- | ---- | ---- | ---- | ---- |
 |  概要  |  学習方式  |  -  |  強化学習  |  xxx  |  xxx  |
 |  設計  |  ネットワーク  |  -  |  deep_q_network  |  xxx  |  xxx  |
-|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  |  xxx  |  xxx  |
+|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  |  ACTION_LIST = [[VEL, 0],[-VEL, 0],<br>[0, 0],[0, OMEGA],[0, -OMEGA],]  |  dqn_operation.py  |
 |    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  xxx  |  xxx  |
 |    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |
 |    |    |  -  |  xxx  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |
