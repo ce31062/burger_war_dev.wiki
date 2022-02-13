@@ -64,7 +64,7 @@ burger_war_dev (AIグループ)<br>
 |    |    |  報酬  |  得点に応じた報酬を与える  |  def get_reward(self, past, current):  |  dqn_operation.py  |  -  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
 
-## 学習サーバ
+## 学習用サーバの通信処理
 
 ROSの設計上、`ros node`に学習処理を実装していると`restart`時に学習処理が初期化されてしまう。  
 `restart`の際に継続した学習をやり易くするべく、学習処理はサーバ上に分けて実装している。  
