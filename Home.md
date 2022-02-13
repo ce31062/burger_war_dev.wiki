@@ -64,6 +64,17 @@ burger_war_dev (AIグループ)<br>
 |    |    |  報酬  |  得点に応じた報酬を与える  |  def get_reward(self, past, current):  |  dqn_operation.py  |  -  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
 
+## 学習サーバ
+
+ROSの設計上、`ros node`に学習処理を実装していると`restart`時に学習処理が初期化されてしまう。  
+`restart`の際に継続した学習をやり易くするべく、学習処理はサーバ上に分けて実装している。  
+
+※`xxx`は調べているところ
+
+|  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |  備考  |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+|  -  |  -  |  -  |  -  |  -  |  -  |  -  |
+
 ## 参考
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
 [OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)
