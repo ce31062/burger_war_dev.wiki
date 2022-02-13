@@ -48,9 +48,9 @@ burger_war_dev (AIグループ)<br>
 |    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |  -  |
 |    |    |  BATCH_SIZE  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |  -  |
 |    |    |  MEM_CAPACITY  |  Replay Memoryの値(個)  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |  -  |
-|    |    |  GAMMA  |  割引率,将来の価値をどれだけ割り引いて考えるか  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
+|    |    |  GAMMA  |  割引率。将来の価値をどれだけ割り引いて考えるか  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
 |    |    |  PRIOTIZED  |  PRIOTIZED Queueを使うかどうか  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
-|    |    |  Learning Rate  |  学習率、更新量をどれだけ現在のQ値に影響させるか。optimizeの際に使用するL |  LR = 0.0005  |  dqn_operation.py  |  -  |
+|    |    |  Learning Rate  |  学習率。更新量をどれだけ現在のQ値に影響させるか。optimizeの際に使用するL |  LR = 0.0005  |  dqn_operation.py  |  -  |
 |    |    |  EPOCHS  |  1episodeの単位,1episode=N EPOCHS  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
 |    |    |  UPDATE_Q_FREQ  |  update_target_network()の頻度,episode/UPDATE_Q_FREQに1回更新する  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
 |    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py<br>replaymemory.py  |  未使用  |
