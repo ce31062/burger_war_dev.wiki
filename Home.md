@@ -32,13 +32,14 @@ burger_war_dev (AIグループ)<br>
 
 ※`xxx`は調べているところ
 
-|  大項目  |  中項目  |  小項目  |  内容  |
-| ---- | ---- | ---- | ---- |
-|  概要  |  学習方式  |  -  |  強化学習  |
-|  設計  |  ネットワーク  |  -  |  deep_q_network  |
-|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  |
-|    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |
-|    |  ハイパーパラメータ  |  -  |  xxx  |
-|    |  行動選択  |  -  |  ε-greedy方策  |
-|    |  報酬　  |  -  |  得点に応じて報酬を与える  |
-|  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |
+|  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |
+| ---- | ---- | ---- | ---- | ---- | ---- |
+|  概要  |  学習方式  |  -  |  強化学習  |  xxx  |  xxx  |
+|  設計  |  ネットワーク  |  -  |  deep_q_network  |  xxx  |  xxx  |
+|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  |  xxx  |  xxx  |
+|    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  xxx  |  xxx  |
+|    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "burger_war_dev/scripts/models/20210311_0019.pth" <br> LOAD_PATH = "burger_war_dev/scripts/models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |
+|    |    |  -  |  xxx  |  xxx  |  xxx  |
+|    |  行動選択  |  -  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |
+|    |  報酬　  |  -  |  得点に応じて報酬を与える  |  xxx  |  xxx  |
+|  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |
