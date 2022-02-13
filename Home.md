@@ -32,20 +32,30 @@ burger_war_dev (AIグループ)<br>
 
 ※`xxx`は調べているところ
 
-|  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |
-| ---- | ---- | ---- | ---- | ---- | ---- |
-|  概要  |  学習方式  |  -  |  強化学習  |  xxx  |  xxx  |
-|  設計  |  ネットワーク  |  -  |  deep_q_network  |  xxx  |  maskNet.py  |
-|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |
-|    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  VEL = 0.2, OMEGA = 30 * 3.14/180<br>ACTION_LIST = [[VEL, 0],[-VEL, 0],[0, 0],[0, OMEGA],[0, -OMEGA],]  |  dqn_operation.py  |
-|    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |
-|    |    |  -  |  xxx  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |
-|    |    |  -  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |
-|    |    |  -  |  xxx  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |
-|    |    |  -  |  xxx  |  GAMMA = 0.99  |  dqn_operation.py  |
-|    |    |  -  |  xxx  |  PRIOTIZED = True  |  dqn_operation.py  |
-|    |    |  -  |  xxx  |  LR = 0.0005  |  dqn_operation.py  |
-|    |    |  -  |  xxx  |  EPOCHS = 20  |  dqn_operation.py  |
-|    |  行動選択  |  -  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |
-|    |  報酬　  |  -  |  得点に応じて報酬を与える  |  xxx  |  xxx  |
-|  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |
+|  大項目  |  中項目  |  小項目  |  内容  |  値  |  ファイル  |  備考  |
+| ---- | ---- | ---- | ---- | ---- | ---- | ---- |
+|  概要  |  学習方式  |  -  |  強化学習  |  -  |  -  |  -  |
+|  設計  |  ネットワーク  |  -  |  deep_q_network  |  class MaskNet(nn.Module):  |  maskNet.py  |  -  |
+|    |    |  Core(LIDAR)  |  (1, 1, 360)-->64  |  self.block_lidar = nn.Sequential  |  maskNet.py  |  -  |
+|    |    |  Core(image)  |  (1, 3, 95, 160)-->64  |  self.block_image = nn.Sequential  |  maskNet.py  |  -  |
+|    |    |  Core(merge)  |  Merge intermediate results(pose2+LIDAR64+image64=130)  |  w = torch.cat([pose, x, y], dim=1)    # (N, 130)  |  maskNet.py  |  -  |
+|    |    |  Middle  |  130-->64  |  -  |  maskNet.py  |  -  |
+|    |    |  Head  |  64-->5  |  -  |  maskNet.py  |  -  |
+|    |    |  Head(duel)  |  64-->5  |  -  |  maskNet.py  |  -  |
+|    |  入力  |  -  |  LIDAR(xxx次元),画像(xxx次元),得点(xxx次元)  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |  -  |
+|    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  VEL = 0.2, OMEGA = 30 * 3.14/180<br>ACTION_LIST = [[VEL, 0],[-VEL, 0],[0, 0],[0, OMEGA],[0, -OMEGA],]  |  dqn_operation.py  |  -  |
+|    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |  -  |
+|    |    |  -  |  xxx  |  UPDATE_Q_FREQ = 5  |  dqn_operation.py  |  -  |
+|    |    |  -  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |  -  |
+|    |    |  -  |  xxx  |  MEM_CAPACITY = 1000  |  dqn_operation.py  |  -  |
+|    |    |  -  |  xxx  |  GAMMA = 0.99  |  dqn_operation.py  |  -  |
+|    |    |  -  |  xxx  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
+|    |    |  -  |  xxx  |  LR = 0.0005  |  dqn_operation.py  |  -  |
+|    |    |  -  |  xxx  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
+|    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py  |  -  |
+|    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py  |  -  |
+|    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  -  |
+|    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  -  |
+|    |    |  行動選択  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |  -  |
+|    |    |  報酬  |  得点に応じて報酬を与える  |  xxx  |  xxx  |  -  |
+|  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
