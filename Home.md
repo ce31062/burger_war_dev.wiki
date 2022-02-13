@@ -43,7 +43,7 @@ burger_war_dev (AIグループ)<br>
 |    |    |  Head  |  64-->5  |  -  |  maskNet.py  |  -  |
 |    |    |  Head(duel)  |  64-->5  |  -  |  maskNet.py  |  -  |
 |    |  入力  |  -  |  LIDAR,画像,得点  | self.action = self.agent.get_action(self.state, self.episode, policy, self.debug)  |  dqn_operation.py  |  -  |
-|    |    |  -  |  得点Mask(18次元)  |  self.mask = torch.FloatTensor(msk).view(1, 18)  |  dqn_operation.py  |  -  |
+|    |    |  -  |  得点Mask  |  self.mask = torch.FloatTensor(msk).view(1, 18)  |  dqn_operation.py  |  -  |
 |    |  出力  |  -  |  前進,後退,回転(時計回り),回転(反時計回り),継続(5次元)  |  VEL = 0.2, OMEGA = 30 * 3.14/180<br>ACTION_LIST = [[VEL, 0],[-VEL, 0],[0, 0],[0, OMEGA],[0, -OMEGA],]  |  dqn_operation.py  |  -  |
 |    |  ハイパーパラメータ  |  パス  |  学習したパラメータの保存先  |  SAVE_PATH = "models/20210311_0019.pth" <br> LOAD_PATH = "models/20210314.pth"  |  dqn_operation.py<br>dqn_self_play.py  |  -  |
 |    |    |  BATCH_SIZE  |  重み更新時の単位。値が大きいほど平均化される。  |  BATCH_SIZE = 16  |  dqn_operation.py  |  -  |
