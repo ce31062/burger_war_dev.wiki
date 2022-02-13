@@ -52,10 +52,11 @@ burger_war_dev (AIグループ)<br>
 |    |    |  -  |  xxx  |  PRIOTIZED = True  |  dqn_operation.py  |  -  |
 |    |    |  -  |  xxx  |  LR = 0.0005  |  dqn_operation.py  |  -  |
 |    |    |  -  |  xxx  |  EPOCHS = 20  |  dqn_operation.py  |  -  |
-|    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py  |  -  |
-|    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py  |  -  |
+|    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py  |  使っていない  |
+|    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py  |  使っている  |
 |    |    |  policy_net  |  xxx  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  -  |
 |    |    |  target_net  |  xxx  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  -  |
+|    |    |  double dqn part  |  xxx  |  xxx  |  -  |
 |    |    |  行動選択  |  ε-greedy方策  |  POLICY = "epsilon"  |  dqn_operation.py  |  -  |
 |    |    |  報酬  |  得点に応じて報酬を与える  |  xxx  |  xxx  |  -  |
 |  評価  |  学習方針　  |  -  |  level2をターゲットにして学習させている  |  xxx  |  xxx  |  -  |
