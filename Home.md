@@ -56,7 +56,7 @@ burger_war_dev (AIグループ)<br>
 |    |  学習  |  memory  |  Random Experience Replay  |  self.memory = RandomReplayMemory(capacity)  |  brain.py<br>replaymemory.py  |  未使用  |
 |    |    |  memory(RER)  |  Prioritized Experience Replay  |  self.memory = PERMemory(capacity)  |  brain.py<br>permemory.py  |  使用  |
 |    |    |  policy_net  |  Behavior Policy: 探索を⾏う⽅策  |  self.policy_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
-|    |    |  target_net  |  Target Policy: 求めたい最適⽅策  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
+|    |    |  target_net  |  Target Policy: 探索を⾏う⽅策(DoubleDQN用のネットワーク、policynetよりも過去のもの)  |  self.target_net = MaskNet(self.num_actions, duel=False)  |  brain.py	  |
 |    |    |  double dqn part  |  xxx  |  xxx  |  brain.py	  |
 |    |    |  損失関数  |  「正解値」、「予測値」とのズレの大きさを計算する関数。F.smooth_l1_loss/Huber損失  |  loss = F.smooth_l1_loss()  |  brain.py  |  -  |
 |    |    |  optimizer  |  パラメータ更新方式。Adam(Adaptive moment estimation)が最も安定すると言われている  |  self.optimizer = optim.Adam()  |  brain.py  |  -  |
