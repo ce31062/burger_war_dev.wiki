@@ -119,6 +119,7 @@ ROSの設計上、`ros node`に学習処理を実装していると`restart`時�
 [OpenAI: Emergent Tool Use from Multi-Agent Interaction](https://openai.com/blog/emergent-tool-use/ )  
 [OpenAIのかくれんぼ強化学習の論文を読んだ](https://pira-nino.hatenablog.com/entry/introduce_openai_hide-and-seek)  
 [DQNからRainbowまで 〜深層強化学習の最新動向〜](https://www.slideshare.net/juneokumura/dqnrainbow)  
+[化学系エンジニアがAIを学ぶ](https://schemer1341.hatenablog.com/entry/2019/09/11/225436)  
 動画  
 [【nnablaRLアルゴリズム解説】Deep Q-Network (DQN)](https://www.youtube.com/watch?v=Rr2sI1JsAh4)  
 [テトリスをAIに学習させてみた](https://www.youtube.com/watch?v=D7rjGRoiCeM)  
